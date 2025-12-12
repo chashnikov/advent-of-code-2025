@@ -10,9 +10,13 @@ function max(numbers: number[]) {
 
 for (const bank of banks) {
     const ints = bank.split('').map(x => parseInt(x))
-    const max1 = max(ints.slice(0, ints.length-1))
-    const i1 = ints.indexOf(max1)
-    const max2 = max(ints.slice(i1 + 1))
-    answer += max1*10+max2
+    let num = 0
+    let start = 0
+    for (let i = 0; i < 12; i++) {
+        const nextMax = max(ints.slice(start, ints.length - 11 + i))
+        num = num*10 + nextMax
+        start = ints.indexOf(nextMax, start)+1
+    }
+    answer += num
 }
 console.log(answer)
