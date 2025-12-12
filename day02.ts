@@ -6,8 +6,11 @@ for (const range of ranges) {
     let [min, max] = range.split('-').map(x => parseInt(x))
     for (let i = min; i <= max; i++) {
         const s = i.toString()
-        if (s.length % 2 == 0 && s.slice(0, s.length/2) == s.slice(s.length/2)) {
-            answer += i
+        for (let j = 1; j <= s.length/2; j++) {
+            if (s == s.slice(0, j).repeat(s.length/j)) {
+                answer += i
+                break
+            }
         }
     }
 }
