@@ -18,6 +18,11 @@ export class Vector {
     multiply(scalar: number) {
         return new Vector(this.x * scalar, this.y * scalar)
     }
+
+    getFrom(grid: string[]): string | null {
+        if (!grid[this.y]) return null
+        return grid[this.y][this.x]
+    }
 }
 
 export const directions4 = [new Vector(1, 0), new Vector(0, 1), new Vector(-1, 0), new Vector(0, -1)]
