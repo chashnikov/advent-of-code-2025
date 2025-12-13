@@ -19,7 +19,7 @@ export class Vector {
         return new Vector(this.x * scalar, this.y * scalar)
     }
 
-    getFrom(grid: string[]): string | null {
+    getFrom(grid: string[][]): string | null {
         if (!grid[this.y]) return null
         return grid[this.y][this.x]
     }
