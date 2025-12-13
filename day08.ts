@@ -1,7 +1,6 @@
 import * as fs from 'fs'
 import {Vector3d} from "./vectors3d";
 
-const steps = 1000
 const points = fs.readFileSync('inputs/day08-full.txt', 'utf-8')
     .split('\n')
     .map(line => {
@@ -22,33 +21,29 @@ for (let i = 0; i < n; i++) {
 }
 distances.sort((a, b) => a.distance - b.distance)
 
-let connections = new Array<Array<boolean>>(n)
+let circuits = Array<number>(n)
 for (let i = 0; i < n; i++) {
-    connections[i] = new Array<boolean>(n).fill(false)
-}
-for (let step = 0; step < steps; step++) {
-    connections[distances[step].i][distances[step].j] = true
-    connections[distances[step].j][distances[step].i] = true
+    circuits[i] = i
 }
 
-let circuits = Array<number>(n).fill(-1)
-function go(v: number, current: number) {
-    if (circuits[v] != -1) return
-    circuits[v] = current
-    for (let i = 0; i < n; i++) {
-        if (connections[v][i]) go(i, current)
+let step = 0
+while (true) {
+    let i = distances[step].i;
+    let j = distances[step].j;
+    step++
+    let c1 = circuits[i]
+    let c2 = circuits[j]
+    let all = true
+    for (let k = 0; k < n; k++) {
+        if (circuits[k] == c1) {
+            circuits[k] = c2
+        }
+        if (circuits[k] != c2) {
+            all = false
+        }
+    }
+    if (all) {
+        console.log(points[i].x * points[j].x)
+        break
     }
 }
-let current = 0
-for (let i = 0; i < n; i++) {
-    if (circuits[i] == -1) {
-        go(i, current++)
-    }
-}
-
-let counts = Array<number>(current-1).fill(0)
-for (const circuit of circuits) {
-    counts[circuit]++
-}
-counts.sort((a, b) => b - a)
-console.log(counts[0]*counts[1]*counts[2])
