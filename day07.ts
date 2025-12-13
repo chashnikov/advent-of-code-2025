@@ -1,27 +1,26 @@
 import * as fs from 'fs'
 
 let lines = fs.readFileSync('inputs/day07-full.txt', 'utf-8').split('\n')
-let tachyons = lines[0].split('').map(c => c == 'S')
+let timelines : number[] = lines[0].split('').map(c => c == 'S' ? 1 : 0)
 
-let answer = 0
 for (const line of lines.slice(1)) {
-    let nextTachyons = new Array<boolean>(line.length).fill(false)
+    let nextTimelines = new Array<number>(line.length).fill(0)
     for (let i = 0; i < line.length; i++) {
         if (line[i] == '^') {
-            if (tachyons[i]) {
-                answer++
+            if (timelines[i] > 0) {
                 if (i > 0) {
-                    nextTachyons[i-1] = true
+                    nextTimelines[i-1] += timelines[i]
                 }
                 if (i < line.length - 1) {
-                    nextTachyons[i+1] = true
+                    nextTimelines[i+1] += timelines[i]
                 }
             }
         }
         else {
-            nextTachyons[i] ||= tachyons[i]
+            nextTimelines[i] += timelines[i]
         }
     }
-    tachyons = nextTachyons
+    timelines = nextTimelines
 }
+let answer = timelines.reduce((a, b) => a + b)
 console.log(answer)
