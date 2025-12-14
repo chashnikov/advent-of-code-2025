@@ -19,6 +19,26 @@ export class Vector {
         return new Vector(this.x * scalar, this.y * scalar)
     }
 
+    taxiLength() {
+        return Math.abs(this.x) + Math.abs(this.y)
+    }
+
+    signum() {
+        return new Vector(this.x > 0 ? 1 : this.x < 0 ? -1 : 0, this.y > 0 ? 1 : this.y < 0 ? -1 : 0)
+    }
+
+    vectorProduct(other: Vector) {
+        return this.x * other.y - this.y * other.x
+    }
+
+    turnLeft() {
+        return new Vector(this.y, -this.x)
+    }
+
+    turnRight() {
+        return new Vector(-this.y, this.x)
+    }
+
     getFrom(grid: string[][]): string | null {
         if (!grid[this.y]) return null
         return grid[this.y][this.x]
