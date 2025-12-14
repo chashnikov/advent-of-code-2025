@@ -7,9 +7,29 @@ for (const line of lines) {
     outs[from] = line.slice(line.indexOf(":")+2).split(" ")
 }
 
-function paths(from: string) {
-    if (from == "out") return 1
-    return outs[from].map(paths).reduce((a, b) => a + b, 0)
+type pathsCount = { total: number; dac: number; fft: number; both: number }
+let cache = new Map<string, pathsCount>()
+function paths(from: string) : pathsCount {
+    if (from == "out") return { total: 1, dac: 0, fft: 0, both: 0 }
+    if (cache.has(from)) return cache.get(from)!
+    const combined = outs[from].map(paths).reduce(function (a: pathsCount, b: pathsCount) {
+        return {
+            total: a.total + b.total,
+            dac: a.dac + b.dac,
+            fft: a.fft + b.fft,
+            both: a.both + b.both
+        }
+    }, { total: 0, dac: 0, fft: 0, both: 0})
+    let result: pathsCount
+    if (from == "dac") {
+        result = { total: combined.total, dac: combined.total, fft: combined.fft, both: combined.fft}
+    }
+    else if (from == "fft") {
+        result = { total: combined.total, dac: combined.dac, fft: combined.total, both: combined.dac}
+    }
+    else result = combined
+    cache.set(from, result)
+    return result
 }
 
-console.log(paths("you"))
+console.log(paths("svr").both)
